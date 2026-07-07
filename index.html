@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>币安注册傻瓜式教程 · 安卓 & 苹果</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --primary: #f0b90b;
+    --primary-dark: #d4a30a;
+    --text: #1e2329;
+    --text-light: #707a8a;
+    --border: #eaecef;
+    --green: #00c076;
+    --red: #f6465d;
+    --blue: #4a90d9;
+    --code-bg: #f8f9fa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 0;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e2329 0%, #2b3139 100%);
+    color: #fff;
+    padding: 60px 20px 50px;
+    text-align: center;
+  }
+  .hero-logo {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .hero .subtitle {
+    font-size: 16px;
+    color: #b7bdc6;
+    margin-bottom: 8px;
+  }
+  .hero .badge-row {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero .badge {
+    background: rgba(240,185,11,0.15);
+    border: 1px solid rgba(240,185,11,0.4);
+    color: var(--primary);
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .container {
+    max-width: 820px;
+    margin: -30px auto 60px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .toc {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 32px;
+  }
+  .toc h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+  .toc ol li {
+    counter-increment: toc;
+    padding: 6px 0;
+  }
+  .toc ol li::before {
+    content: counter(toc);
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--primary);
+    color: #1e2329;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toc a:hover { color: var(--primary-dark); }
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .section-num {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    background: var(--primary);
+    color: #1e2329;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .section h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+  }
+  .section h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .section p {
+    margin-bottom: 12px;
+    color: #474d57;
+  }
+  .platform-tabs {
+    display: flex;
+    gap: 0;
+    margin: 20px 0 0;
+    border-bottom: 2px solid var(--border);
+  }
+  .platform-tab {
+    padding: 10px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    color: var(--text-light);
+    transition: all .2s;
+    user-select: none;
+  }
+  .platform-tab.active {
+    color: var(--text);
+    border-bottom-color: var(--primary);
+  }
+  .platform-content {
+    display: none;
+    padding-top: 20px;
+  }
+  .platform-content.active {
+    display: block;
+  }
+  .step-list {
+    list-style: none;
+    counter-reset: step;
+  }
+  .step-list > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 52px;
+    padding-bottom: 24px;
+    border-left: 2px solid var(--border);
+    margin-left: 18px;
+  }
+  .step-list > li::before {
+    content: counter(step);
+    position: absolute;
+    left: -18px;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    color: var(--primary-dark);
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .step-list > li:last-child {
+    border-left-color: transparent;
+  }
+  .step-list > li > strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+  .step-list > li p {
+    margin-bottom: 6px;
+  }
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .callout-warn {
+    background: #fff8e1;
+    border-left: 4px solid #ffa000;
+  }
+  .callout-info {
+    background: #e8f4fd;
+    border-left: 4px solid var(--blue);
+  }
+  .callout-success {
+    background: #e8f9f0;
+    border-left: 4px solid var(--green);
+  }
+  .callout-danger {
+    background: #fdeef0;
+    border-left: 4px solid var(--red);
+  }
+  .link-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    word-break: break-all;
+    color: var(--blue);
+  }
+  .link-box a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .code-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #1e2329;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item h4 {
+    color: var(--text);
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .faq-item p {
+    font-size: 14px;
+    color: var(--text-light);
+  }
+  .summary-box {
+    background: linear-gradient(135deg, #1e2329, #2b3139);
+    color: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+  }
+  .summary-box h3 {
+    color: var(--primary);
+    border: none;
+    padding: 0;
+    margin-bottom: 16px;
+  }
+  .summary-box .links {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .summary-box .link-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #1e2329;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .summary-box .link-btn:hover {
+    background: var(--primary-dark);
+  }
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    font-size: 60px;
+    font-weight: 900;
+    color: rgba(0,0,0,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9999;
+    user-select: none;
+    letter-spacing: 12px;
+  }
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-light);
+    font-size: 13px;
+  }
+  .disclaimer {
+    background: #fdeef0;
+    border: 1px solid #f6c6cf;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: #8a2a3a;
+  }
+  .disclaimer strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .section { padding: 24px 18px; }
+    .container { padding: 0 10px; }
+    .platform-tab { padding: 8px 16px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="watermark">bilibili鬼差大爷</div>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <div class="hero-logo">🪙</div>
+  <h1>币安注册傻瓜式教程</h1>
+  <p class="subtitle">安卓 Android & 苹果 iOS · 从零开始，图文级步骤</p>
+  <div class="badge-row">
+    <span class="badge">🚀 手把手教学</span>
+    <span class="badge">📱 双平台覆盖</span>
+    <span class="badge">📋 一页速查</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== 一页速查卡（置顶） ===== -->
+  <div class="summary-box" style="margin-bottom:28px;">
+    <h3>📋 一页速查卡</h3>
+    <p style="color:#b7bdc6; font-size:14px;">把下面这些信息记好，随时备查：</p>
+    <div style="text-align:left; margin:20px auto; max-width:420px; font-size:14px; line-height:2.2;">
+      <div>🔑 <strong>梯子官网：</strong><span style="color:var(--primary);">xfltd.org/#/register?code=PaB0XAaL</span></div>
+      <div>🔗 <strong>注册链接：</strong><span style="color:var(--primary);">bsmkweb.cc/register?ref=DYNAMICHY</span></div>
+      <div>🏷️ <strong>邀请码：</strong><span style="color:var(--primary); font-weight:700;">DYNAMICHY</span></div>
+      <div>📧 <strong>推荐邮箱：</strong>Gmail / Outlook</div>
+    </div>
+    <div class="links">
+      <a class="link-btn" href="https://www.xfltd.org/#/register?code=PaB0XAaL" target="_blank">🚀 下载梯子</a>
+      <a class="link-btn" href="https://www.bsmkweb.cc/register?ref=DYNAMICHY&utm_medium=app_share_link_wechat" target="_blank">🪙 立即注册币安</a>
+    </div>
+  </div>
+
+  <!-- ===== 目录 ===== -->
+  <div class="toc">
+    <h2>📑 目录</h2>
+    <ol>
+      <li><a href="#prep">准备工作：先搞定梯子（VPN）</a></li>
+      <li><a href="#register">注册币安账号（核心步骤）</a></li>
+      <li><a href="#download">下载安装币安 App</a></li>
+      <li><a href="#kyc">身份认证（KYC）</a></li>
+      <li><a href="#faq">常见问题 FAQ</a></li>
+    </ol>
+  </div>
+
+  <!-- ===== 第一部分：梯子 ===== -->
+  <div class="section" id="prep">
+    <div class="section-title">
+      <span class="section-num">1</span>
+      <h2>准备工作：先搞定梯子（VPN）</h2>
+    </div>
+    <p>币安在中国大陆无法直接访问，<strong>必须先连接梯子（VPN）</strong>才能打开注册页面和正常使用 App。整个注册、登录、交易过程都需要保持梯子开启。</p>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>重要提醒：</strong>没有梯子 = 打不开币安。请先完成本步骤再往下看，否则后面所有操作都会卡住。</div>
+    </div>
+
+    <h3>推荐梯子：小飞机</h3>
+    <p>官网地址：<span class="link-box"><a href="https://www.xfltd.org/#/register?code=PaB0XAaL" target="_blank">xfltd.org/#/register?code=PaB0XAaL</a></span></p>
+
+    <div class="platform-tabs">
+      <div class="platform-tab active" onclick="switchTab(this,'vpn-android')">🤖 安卓</div>
+      <div class="platform-tab" onclick="switchTab(this,'vpn-ios')">🍎 苹果</div>
+    </div>
+
+    <div id="vpn-android" class="platform-content active">
+      <ol class="step-list">
+        <li>
+          <strong>注册账号并购买套餐</strong>
+          <p>用手机浏览器访问 <code>xfltd.org/#/register?code=PaB0XAaL</code>，注册一个账号。</p>
+          <p>注册后，点击下方导航栏的<strong>「商店」</strong>，找到并购买 <strong>「120G 不限时长」</strong>套餐（¥24）。这是性价比最高的方案，120G 流量足够长期使用，且没有时间限制。</p>
+        </li>
+        <li>
+          <strong>导入订阅</strong>
+          <p>购买完成后，回到<strong>「仪表盘」</strong>（首页），点击<strong>「导入订阅」</strong>，在弹出的选项中选择 <strong>Clash Meta</strong>。</p>
+        </li>
+        <li>
+          <strong>下载并安装客户端</strong>
+          <p>方式一：在仪表盘页面找到「客户端下载」，下载 <strong>Android 版本 APK</strong>，点击安装。</p>
+          <p>方式二：直接下载下方安装包（已备好）：</p>
+          <p><a href="clash梯子.apk" download style="display:inline-block;background:var(--primary);color:#1e2329;padding:8px 20px;border-radius:6px;text-decoration:none;font-weight:700;font-size:14px;">📥 下载梯子 APK</a></p>
+          <p>如果提示"未知来源应用"，去手机设置 → 安全 → 允许安装未知来源应用，然后重新安装。</p>
+        </li>
+        <li>
+          <strong>打开梯子并连接</strong>
+          <p>打开 App，登录你的账号，选择一个节点（推荐 <strong>香港 / 日本 / 新加坡</strong>），点击连接按钮。看到"已连接"即生效。</p>
+        </li>
+        <li>
+          <strong>验证是否成功</strong>
+          <p>打开浏览器访问 <code>google.com</code>，能打开就说明梯子正常工作，可以继续下一步。</p>
+        </li>
+      </ol>
+    </div>
+
+    <div id="vpn-ios" class="platform-content">
+      <ol class="step-list">
+        <li>
+          <strong>准备一个海外 Apple ID</strong>
+          <p>苹果手机需要用<strong>非中国大陆区的 Apple ID</strong>才能下载梯子 App。可以去<strong>闲鱼</strong>搜索"海外 Apple ID"花几块钱买一个，下载完即可换回。</p>
+          <div class="callout callout-info">
+            <span class="callout-icon">💡</span>
+            <div>注册海外 Apple ID 不需要海外信用卡，选"无"付款方式即可，地址随便填一个美国/香港地址。</div>
+          </div>
+        </li>
+        <li>
+          <strong>注册账号并购买套餐</strong>
+          <p>用 Safari 访问 <code>xfltd.org/#/register?code=PaB0XAaL</code>，注册一个账号。</p>
+          <p>注册后，点击下方导航栏的<strong>「商店」</strong>，找到并购买 <strong>「120G 不限时长」</strong>套餐（¥24）。</p>
+        </li>
+        <li>
+          <strong>导入订阅</strong>
+          <p>购买完成后，回到<strong>「仪表盘」</strong>（首页），点击<strong>「导入订阅」</strong>，在弹出的选项中选择 <strong>Clash Meta</strong>。</p>
+        </li>
+        <li>
+          <strong>切换 Apple ID 下载梯子 App</strong>
+          <p>手机设置 → 点击顶部你的 Apple ID 头像 → 媒体与购买项目 → 退出登录（注意：只退出 App Store，不要退出 iCloud！）</p>
+          <p>打开 <strong>App Store</strong>，用海外 Apple ID 登录，搜索梯子 App 并下载安装。</p>
+        </li>
+        <li>
+          <strong>打开梯子并连接</strong>
+          <p>打开 App，登录账号，选节点（推荐 <strong>香港 / 日本 / 新加坡</strong>），点击连接。看到"已连接"即成功。</p>
+        </li>
+        <li>
+          <strong>验证</strong>
+          <p>用 Safari 打开 <code>google.com</code>，能打开说明梯子正常。</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">🎬</span>
+      <div>
+        <strong>操作演示视频：</strong>以下为梯子注册、购买、导入订阅的完整流程演示。
+        <div style="margin-top:12px;">
+          <video controls style="width:100%; max-width:600px; border-radius:8px; border:1px solid var(--border);">
+            <source src="梯子演示.mp4" type="video/mp4">
+            您的浏览器不支持视频播放，请<a href="梯子演示.mp4">点击下载</a>观看。
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-success">
+      <span class="callout-icon">✅</span>
+      <div><strong>梯子搞定！</strong>接下来保持梯子开启状态，进入注册环节。</div>
+    </div>
+  </div>
+
+  <!-- ===== 第二部分：注册（核心） ===== -->
+  <div class="section" id="register">
+    <div class="section-title">
+      <span class="section-num">2</span>
+      <h2>注册币安账号（核心步骤）</h2>
+    </div>
+    <p style="font-size:15px;">这是整个教程<strong>最重要的部分</strong>。请严格按照步骤操作，每一步都不能跳过。</p>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">💡</span>
+      <div>
+        <strong>为什么要用邀请链接注册？</strong><br>
+        通过邀请链接注册，你可以获得 <strong>手续费返佣（最高20%）</strong>，交易越多省越多。直接去币安官网注册是没有这个福利的。
+      </div>
+    </div>
+
+    <h3>第一步：复制并打开邀请链接</h3>
+    <p>在<strong>已连接梯子</strong>的状态下，复制以下邀请链接，粘贴到浏览器地址栏打开：</p>
+    <div class="link-box">
+      <a href="https://www.bsmkweb.cc/register?ref=DYNAMICHY&utm_medium=app_share_link_wechat" target="_blank">
+        https://www.bsmkweb.cc/register?ref=DYNAMICHY&utm_medium=app_share_link_wechat
+      </a>
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        <strong>注意事项：</strong>
+        <ul style="margin-left:20px; margin-top:4px;">
+          <li>必须在<strong>梯子已连接</strong>的状态下打开，否则页面打不开</li>
+          <li>确认浏览器地址栏显示的链接包含 <span class="code-tag">ref=DYNAMICHY</span>，说明邀请码已自动填入</li>
+          <li>不要自己手动改链接里的任何内容</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>第二步：选择注册方式</h3>
+    <p>打开链接后，你会看到币安注册页面，页面上有两种注册方式：</p>
+
+    <table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:14px;">
+      <thead>
+        <tr style="background:#f8f9fa;">
+          <th style="padding:12px; border:1px solid var(--border); text-align:left;">注册方式</th>
+          <th style="padding:12px; border:1px solid var(--border); text-align:left;">优点</th>
+          <th style="padding:12px; border:1px solid var(--border); text-align:left;">缺点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px; border:1px solid var(--border);"><strong>📧 邮箱注册（推荐）</strong></td>
+          <td style="padding:12px; border:1px solid var(--border);">最稳定，不受手机号地区限制，后续换设备方便</td>
+          <td style="padding:12px; border:1px solid var(--border);">需要记住邮箱密码</td>
+        </tr>
+        <tr>
+          <td style="padding:12px; border:1px solid var(--border);"><strong>📱 手机号注册</strong></td>
+          <td style="padding:12px; border:1px solid var(--border);">收验证码快，操作直观</td>
+          <td style="padding:12px; border:1px solid var(--border);">中国大陆手机号可能收不到短信验证码</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        <strong>强烈推荐用邮箱注册！</strong>原因：① 不受手机短信限制；② 后续登录更方便；③ 避免手机号丢失导致账号问题。推荐使用 <strong>Gmail / Outlook / iCloud 邮箱</strong>，尽量不要用国内邮箱（QQ邮箱、163等部分情况可能收不到验证邮件）。
+      </div>
+    </div>
+
+    <h3>第三步：填写注册信息</h3>
+
+    <div class="platform-tabs">
+      <div class="platform-tab active" onclick="switchTab(this,'reg-android')">🤖 安卓注册流程</div>
+      <div class="platform-tab" onclick="switchTab(this,'reg-ios')">🍎 苹果注册流程</div>
+    </div>
+
+    <div id="reg-android" class="platform-content active">
+      <ol class="step-list">
+        <li>
+          <strong>在浏览器中打开邀请链接</strong>
+          <p>用 Chrome 或自带浏览器，粘贴邀请链接打开。确认页面顶部显示"邀请码已填入"或地址栏包含 <code>ref=DYNAMICHY</code>。</p>
+        </li>
+        <li>
+          <strong>点击「注册」</strong>
+          <p>页面会显示注册表单。如果打开的是登录页，点击左下角或底部的「注册」切换到注册页面。</p>
+        </li>
+        <li>
+          <strong>选择「邮箱」注册</strong>
+          <p>在注册方式中，选择 <strong>邮箱（Email）</strong>。</p>
+        </li>
+        <li>
+          <strong>填写邮箱地址</strong>
+          <p>输入你的邮箱地址（推荐 Gmail / Outlook）。确保拼写无误，这是你以后登录和接收安全通知的唯一凭证。</p>
+        </li>
+        <li>
+          <strong>设置登录密码</strong>
+          <p>设置一个<strong>强密码</strong>，要求：</p>
+          <p>① 至少 8 位字符；<br>② 包含大写字母 + 小写字母 + 数字（加特殊符号更好）；<br>③ 不要用你其他平台的密码；<br>④ 建议用密码管理器保存，千万别忘。</p>
+          <div class="callout callout-danger">
+            <span class="callout-icon">🔴</span>
+            <div><strong>密码安全是第一道防线！</strong>币安账号涉及资金，密码一定要足够复杂且妥善保管。建议手写记在纸上或用密码管理器，不要存在备忘录里。</div>
+          </div>
+        </li>
+        <li>
+          <strong>确认邀请码已填入</strong>
+          <p>检查注册表单中是否有「邀请码 / Referral ID」一栏，应自动显示 <span class="code-tag">DYNAMICHY</span>。如果为空，手动输入 <code>DYNAMICHY</code>。</p>
+        </li>
+        <li>
+          <strong>勾选用户协议</strong>
+          <p>阅读并勾选「我已阅读并同意《用户协议》和《隐私政策》」。</p>
+        </li>
+        <li>
+          <strong>点击「注册」按钮</strong>
+          <p>提交注册信息。系统会弹出一个<strong>滑动验证码</strong>（拼图滑块），按提示完成滑动即可。</p>
+        </li>
+        <li>
+          <strong>查收邮箱验证码</strong>
+          <p>币安会向你的邮箱发送一封包含 <strong>6位数字验证码</strong> 的邮件。打开邮箱查收（注意检查垃圾邮件文件夹），将验证码填入页面。</p>
+          <div class="callout callout-info">
+            <span class="callout-icon">💡</span>
+            <div>如果 5 分钟内没收到邮件：① 检查垃圾邮件；② 确认邮箱地址没填错；③ 点击「重新发送」。</div>
+          </div>
+        </li>
+        <li>
+          <strong>注册成功！</strong>
+          <p>输入验证码后，页面会提示"注册成功"。此时你的币安账号已创建，但<strong>还需要下载 App 并完成身份认证</strong>才能交易。</p>
+        </li>
+      </ol>
+    </div>
+
+    <div id="reg-ios" class="platform-content">
+      <ol class="step-list">
+        <li>
+          <strong>在 Safari 中打开邀请链接</strong>
+          <p>用 Safari 浏览器，粘贴邀请链接打开。确认地址栏包含 <code>ref=DYNAMICHY</code>，说明邀请码已自动带入。</p>
+        </li>
+        <li>
+          <strong>点击「注册」</strong>
+          <p>如果默认显示登录页，点击页面上的「注册」链接切换到注册表单。</p>
+        </li>
+        <li>
+          <strong>选择「邮箱」注册</strong>
+          <p>在注册方式选项中，选择 <strong>邮箱（Email）</strong>。</p>
+          <div class="callout callout-info">
+            <span class="callout-icon">💡</span>
+            <div>苹果用户特别注意：尽量不用中国大陆手机号注册，短信验证码经常收不到。邮箱注册最省心。</div>
+          </div>
+        </li>
+        <li>
+          <strong>填写邮箱地址</strong>
+          <p>输入邮箱（推荐 Gmail / Outlook / iCloud 邮箱），仔细检查拼写。</p>
+        </li>
+        <li>
+          <strong>设置登录密码</strong>
+          <p>设置强密码（8位以上，含大小写字母和数字）。<strong>务必记牢</strong>，建议用密码管理器保存。</p>
+        </li>
+        <li>
+          <strong>确认邀请码</strong>
+          <p>检查「邀请码 / Referral ID」栏，确认显示 <span class="code-tag">DYNAMICHY</span>。为空则手动输入。</p>
+        </li>
+        <li>
+          <strong>勾选协议并点击「注册」</strong>
+          <p>勾选用户协议 → 点击注册 → 完成<strong>滑动拼图验证</strong>。</p>
+        </li>
+        <li>
+          <strong>输入邮箱验证码</strong>
+          <p>打开邮箱查收币安发来的 6 位验证码邮件（记得检查垃圾邮件），填入页面。</p>
+        </li>
+        <li>
+          <strong>注册成功！</strong>
+          <p>提示注册成功后，账号已创建。接下来需要下载币安 App 并完成身份认证。</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="callout callout-success">
+      <span class="callout-icon">🎉</span>
+      <div>
+        <strong>注册完成！</strong>你的币安账号已创建成功，邀请码 <span class="code-tag">DYNAMICHY</span> 已绑定，享受手续费返佣权益。接下来下载 App 并完成认证。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第三部分：下载安装App ===== -->
+  <div class="section" id="download">
+    <div class="section-title">
+      <span class="section-num">3</span>
+      <h2>下载安装币安 App</h2>
+    </div>
+    <p>注册成功后，建议下载币安官方 App 进行后续操作（App 体验比网页好很多）。</p>
+
+    <div class="platform-tabs">
+      <div class="platform-tab active" onclick="switchTab(this,'dl-android')">🤖 安卓下载</div>
+      <div class="platform-tab" onclick="switchTab(this,'dl-ios')">🍎 苹果下载</div>
+    </div>
+
+    <div id="dl-android" class="platform-content active">
+      <ol class="step-list">
+        <li>
+          <strong>保持梯子连接状态</strong>
+          <p>下载过程也需要梯子，请确认已连接。</p>
+        </li>
+        <li>
+          <strong>访问币安官网下载 APK</strong>
+          <p>在浏览器打开 <code>www.binance.com</code>（或你注册时用的域名），滚动到底部，找到「下载 App」或直接访问下载页。</p>
+          <p>点击 <strong>Android 下载</strong>，下载 APK 安装包。</p>
+        </li>
+        <li>
+          <strong>安装 APK</strong>
+          <p>下载完成后点击安装。如果提示"未知来源"，去设置 → 安全 → 允许安装未知来源，然后重新安装。</p>
+        </li>
+        <li>
+          <strong>打开 App 登录</strong>
+          <p>安装完成后打开币安 App，用刚才注册的<strong>邮箱 + 密码</strong>登录。</p>
+        </li>
+      </ol>
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>安全提醒：</strong>只从币安官网下载 APK，不要从第三方应用商店或不明链接下载，防止安装到仿冒 App。</div>
+      </div>
+    </div>
+
+    <div id="dl-ios" class="platform-content">
+      <ol class="step-list">
+        <li>
+          <strong>用海外 Apple ID 登录 App Store</strong>
+          <p>和下载梯子时一样，需要用<strong>非中国大陆区 Apple ID</strong>登录 App Store。</p>
+          <p>设置 → Apple ID → 媒体与购买项目 → 退出当前账号 → 打开 App Store → 用海外 ID 登录。</p>
+          <div class="callout callout-info">
+            <span class="callout-icon">💡</span>
+            <div><strong>没有海外 Apple ID 怎么办？</strong>可以去<strong>闲鱼</strong>搜索"海外 Apple ID"或"美区 Apple ID"，花几块钱买一个。下载完币安 App 后即可换回自己的 Apple ID，不影响使用。</div>
+          </div>
+        </li>
+        <li>
+          <strong>搜索 Binance</strong>
+          <p>在 App Store 搜索 <strong>Binance</strong>（注意认准官方图标和开发者"Binance Inc."），点击获取/下载。</p>
+        </li>
+        <li>
+          <strong>安装完成后切回 Apple ID</strong>
+          <p>App 下载完成后，可以把 App Store 账号切回你的中国 ID，不影响已安装的 Binance 使用。</p>
+        </li>
+        <li>
+          <strong>打开 App 登录</strong>
+          <p>打开币安 App，用<strong>邮箱 + 密码</strong>登录。</p>
+        </li>
+      </ol>
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>iOS 用户必看：</strong>每次使用币安 App 都需要保持梯子连接，否则 App 内页面会加载失败或闪退。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第四部分：KYC ===== -->
+  <div class="section" id="kyc">
+    <div class="section-title">
+      <span class="section-num">4</span>
+      <h2>身份认证（KYC）</h2>
+    </div>
+    <p>注册成功后，账号还<strong>不能充值和交易</strong>。需要完成身份认证（KYC）才能解锁全部功能。</p>
+
+    <h3>认证步骤</h3>
+    <ol class="step-list">
+      <li>
+        <strong>进入认证页面</strong>
+        <p>登录 App → 点击左上角头像 → 「身份认证」（或 Dashboard → 身份认证）。</p>
+      </li>
+      <li>
+        <strong>选择个人认证</strong>
+        <p>选择「个人 / Personal」，进入认证流程。</p>
+      </li>
+      <li>
+        <strong>填写个人信息</strong>
+        <p>填写：国籍、姓名（与证件一致）、证件号码、出生日期、居住地址等。</p>
+      </li>
+      <li>
+        <strong>上传证件照片</strong>
+        <p>选择证件类型（护照 / 身份证 / 驾照），上传<strong>正面</strong>和<strong>背面</strong>清晰照片。要求：光线充足、无遮挡、四角完整。</p>
+      </li>
+      <li>
+        <strong>人脸识别验证</strong>
+        <p>按提示进行面部扫描：正对摄像头 → 按要求眨眼/转头/张嘴。保持光线明亮，不要戴帽子和墨镜。</p>
+      </li>
+      <li>
+        <strong>等待审核</strong>
+        <p>提交后通常 <strong>几分钟到几小时</strong>内完成审核。审核通过后会收到邮件和站内通知。通过后即可充值和交易。</p>
+      </li>
+    </ol>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">💡</span>
+      <div><strong>小贴士：</strong>证件照片一定要清晰，模糊或反光容易被拒。如果审核不通过，按提示原因重新提交即可。</div>
+    </div>
+  </div>
+
+  <!-- ===== 第五部分：FAQ ===== -->
+  <div class="section" id="faq">
+    <div class="section-title">
+      <span class="section-num">5</span>
+      <h2>常见问题 FAQ</h2>
+    </div>
+
+    <div class="faq-item">
+      <h4>Q：打不开注册页面怎么办？</h4>
+      <p>检查梯子是否已连接。如果梯子已连但仍打不开，尝试切换节点（换香港/日本/新加坡），或清除浏览器缓存后重试。</p>
+    </div>
+    <div class="faq-item">
+      <h4>Q：邀请码没自动填入怎么办？</h4>
+      <p>在注册页面的「邀请码 / Referral ID」栏手动输入 <code>DYNAMICHY</code> 即可。注意大小写。</p>
+    </div>
+    <div class="faq-item">
+      <h4>Q：邮箱收不到验证码邮件？</h4>
+      <p>① 检查垃圾邮件文件夹；② 确认邮箱地址拼写无误；③ 等待 1-2 分钟；④ 点击「重新发送」；⑤ 如果用的是国内邮箱（QQ/163），建议换 Gmail 或 Outlook 重新注册。</p>
+    </div>
+    <div class="faq-item">
+      <h4>Q：苹果手机搜不到 Binance App？</h4>
+      <p>说明你用的是中国大陆区 Apple ID。需要切换到海外 Apple ID（美国/香港等）才能搜到并下载。参考教程第一部分的苹果梯子下载步骤。</p>
+    </div>
+    <div class="faq-item">
+      <h4>Q：注册后可以不用梯子吗？</h4>
+      <p>不可以。在中国大陆，币安 App 和网页版都需要梯子才能正常访问和使用。建议梯子保持常开状态。</p>
+    </div>
+    <div class="faq-item">
+      <h4>Q：身份认证（KYC）不通过怎么办？</h4>
+      <p>常见原因：证件照片模糊/反光、信息填写与证件不一致、人脸识别时光线太暗。按拒审原因修改后重新提交即可，没有次数限制。</p>
+    </div>
+    <div class="faq-item">
+      <h4>Q：忘了密码怎么办？</h4>
+      <p>在登录页面点击「忘记密码」，通过注册邮箱重置。如果同时绑定了 Google 验证器，重置时还需要输入动态验证码。</p>
+    </div>
+    <div class="faq-item">
+      <h4>Q：手机丢了，谷歌验证器没了怎么办？</h4>
+      <p>用备份的<strong>密钥（Secret Key）</strong>在新手机上重新添加。如果没有备份密钥，需要联系币安客服申诉，流程较慢。所以<strong>一定要备份密钥！</strong></p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>⚠️ 风险提示</strong>
+    加密货币交易具有较高风险，价格波动剧烈，投资需谨慎。本教程仅供操作指引，不构成任何投资建议。请遵守当地法律法规，在合法合规的前提下使用。务必做好账号安全设置，妥善保管密码和验证器密钥。
+  </div>
+
+  <div class="footer">
+    <p>币安注册教程 · 安卓 & 苹果 · 2026</p>
+    <p style="margin-top:4px;">邀请码 DYNAMICHY · 梯子 xfltd.org/#/register?code=PaB0XAaL</p>
+  </div>
+
+</div>
+
+<script>
+function switchTab(clickedTab, contentId) {
+  var tabsContainer = clickedTab.parentElement;
+  var contents = tabsContainer.parentElement.querySelectorAll('.platform-content');
+  var tabs = tabsContainer.querySelectorAll('.platform-tab');
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  contents.forEach(function(c) { c.classList.remove('active'); });
+  clickedTab.classList.add('active');
+  document.getElementById(contentId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
